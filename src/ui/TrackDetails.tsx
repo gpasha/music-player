@@ -1,4 +1,5 @@
 import { useTrackDetails } from "../bll/useTrackDetails"
+import cls from "./TrackDetails.module.css"
 
 type Props = {
   trackId: string | null
@@ -8,7 +9,7 @@ export function TrackDetails({ trackId }: Props) {
   const { trackDetails } = useTrackDetails(trackId)
 
   return (
-    <div style={{ width: '50%' }}>
+    <div className={cls.container}>
       <h1>Track Detail</h1>
       {(trackDetails?.id !== trackId && trackId) && <p>Loading...</p>}
       {trackDetails === null && !trackId && <p>No selected track</p>}

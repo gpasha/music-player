@@ -1,4 +1,6 @@
 import { useTracks } from "../bll/useTracks"
+import cls from "./TrackList.module.css"
+import { TrackListItem } from "./TrackListItem"
 
 type Props = {
   selectedTrackId: string | null
@@ -6,26 +8,23 @@ type Props = {
 }
 
 export function TrackList({ selectedTrackId, onSelectTrack }: Props) {
-  const { tracks } = useTracks();
+  const { tracks } = useTracks()
+
+  if (!tracks) {
+    return <h1>No tracks</h1>
+  }
 
   return (
-    <div style={{ width: '100%', overflow: 'hidden' }}>
-      <h1>Track List</h1>
-      <ul>
+    <div className={cls.container}>
+      <h1>Track List:</h1>
+      <ul className={cls.tracks}>
         {tracks?.length && tracks?.map(track => (
-          <li
-            key={track.id}
-            style={{
-              display: 'flex', flexDirection: 'column', padding: '20px',
-              border: selectedTrackId === track.id ? '1px solid orange' : '1px solid transparent'
-            }}
-            onClick={() => onSelectTrack(track.id)}
-          >
-            <p>{track.attributes.title}</p>
-            <audio controls src={track.attributes.attachments[0].url}></audio>
-          </li>
+          <TrackListItem
+            track={track}
+            isSelected={track.id === selectedTrackId}
+            onSelectTrack={onSelectTrack}
+          />
         ))}
-
       </ul>
     </div>
   )
